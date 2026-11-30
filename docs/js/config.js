@@ -20,9 +20,11 @@ window.RDC_CONFIG = {
   // CONTAS DE TESTE (modo de teste, sem servidor). A senha fica visível no código:
   // não use estas contas para dados reais. Quando o Supabase for ligado, isso sai.
   // role "cliente" usa o agendamento; role "admin" também abre o Painel do barbeiro.
+  // A senha NÃO fica escrita aqui: guardamos só o SHA-256 dela (o login compara o hash).
+  // Isso esconde o texto da senha de quem lê o repositório, mas não impede que alguém a descubra.
   testAccounts: [
-    { email: "Redcorte@teste", password: "1234", role: "cliente", name: "Cliente Teste" },
-    { email: "Redcorte@adm", password: "1234", role: "admin", name: "Administrador" },
+    { email: "Redcorte@teste", passHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4", role: "cliente", name: "Cliente Teste" },
+    { email: "Redcorte@adm", passHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4", role: "admin", name: "Administrador" },
   ],
 
   // Página "Sobre". Texto provisório: troque pela história real da barbearia.

@@ -307,9 +307,19 @@
   }
 
   // ---------- sessão (modo de teste) ----------
-  function login(email, password) {
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function login(email, password) {
     const e = String(email).trim().toLowerCase();
-    const acc = CFG.testAccounts.find((a) => a.email.toLowerCase() === e && a.password === password);
+    let hash;
+    try {
+      hash = await sha256Hex(password);
+    } catch {
+      return false; // navegador sem criptografia disponível (ex.: http sem localhost)
+    }
+    const acc = CFG.testAccounts.find((a) => a.email.toLowerCase() === e && a.passHash === hash);
     if (!acc) return false;
     save(KEYS.session, { email: acc.email, role: acc.role, name: acc.name });
     if (!getProfile()) save(KEYS.profile, { name: acc.name, nickname: "", phone: "" });
@@ -1232,7 +1242,7 @@
         Continuar com Google
       </button>
 
-      <p class="notice-soft">Modo de teste: use <b>Redcorte@teste</b> (cliente) ou <b>Redcorte@adm</b> (barbeiro), senha <b>1234</b>. Os dados ficam só neste navegador. Criar conta e entrar com Google ainda não estão ligados.</p>
+      <p class="notice-soft">Modo de teste: entre com a conta de cliente ou de barbeiro de teste e a senha de teste. Os dados ficam só neste navegador. Criar conta e entrar com Google ainda não estão ligados.</p>
     `;
 
     app.querySelectorAll("[data-mode]").forEach((el) =>
@@ -1243,12 +1253,12 @@
     );
     const phone = document.getElementById("a-phone");
     if (phone) phone.addEventListener("input", () => (phone.value = formatPhone(phone.value)));
-    document.getElementById("auth-form").addEventListener("submit", (e) => {
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (authMode.value === "cadastrar") return toast("Criar conta ainda não está ligado. Use as contas de teste.");
       const email = document.getElementById("a-email").value;
       const pass = document.getElementById("a-pass").value;
-      if (!login(email, pass)) return toast("E-mail ou senha incorretos");
+      if (!(await login(email, pass))) return toast("E-mail ou senha incorretos");
       const after = sessionStorage.getItem("after-login");
       sessionStorage.removeItem("after-login");
       renderAccount();
