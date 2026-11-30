@@ -114,7 +114,22 @@
     }
   }
   const getProfile = () => load(KEYS.profile, null);
-  const getSession = () => load(KEYS.session, null);
+  // Sessão fica só na aba (sessionStorage): abrir o link de novo pede o login outra vez
+  const getSession = () => {
+    try {
+      const raw = sessionStorage.getItem(KEYS.session);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  };
+  const setSession = (value) => {
+    try {
+      sessionStorage.setItem(KEYS.session, JSON.stringify(value));
+    } catch {
+      /* sem sessão neste navegador */
+    }
+  };
   const getBookings = () => load(KEYS.bookings, []);
   const setBookings = (list) => save(KEYS.bookings, list);
   const getAllNotifs = () => load(KEYS.notifs, []);
@@ -321,13 +336,13 @@
     }
     const acc = CFG.testAccounts.find((a) => a.email.toLowerCase() === e && a.passHash === hash);
     if (!acc) return false;
-    save(KEYS.session, { email: acc.email, role: acc.role, name: acc.name });
+    setSession({ email: acc.email, role: acc.role, name: acc.name });
     if (!getProfile()) save(KEYS.profile, { name: acc.name, nickname: "", phone: "" });
     return true;
   }
   function logout() {
     try {
-      localStorage.removeItem(KEYS.session);
+      sessionStorage.removeItem(KEYS.session);
     } catch {
       /* ignora */
     }
@@ -1533,6 +1548,13 @@
   try {
     const saved = localStorage.getItem(KEYS.theme);
     if (saved) setTheme(saved);
+  } catch {
+    /* ignora */
+  }
+
+  // Limpa a sessão antiga que ficava salva no navegador (versões anteriores)
+  try {
+    localStorage.removeItem(KEYS.session);
   } catch {
     /* ignora */
   }
