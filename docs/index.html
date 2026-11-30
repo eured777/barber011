@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="css/calendar.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/account.css" />
   </head>
   <body>
     <header class="topbar">
@@ -54,7 +55,10 @@
 
       <a class="brand" href="#/">RED DO CORTE</a>
 
-      <a class="pill" id="account" href="#/agendar" aria-label="Entrar">Entrar</a>
+      <div class="account-wrap">
+        <a class="pill" id="account" href="#/entrar" aria-label="Entrar">Entrar</a>
+        <div class="account-panel" id="account-panel" hidden></div>
+      </div>
     </header>
 
     <main id="app" class="page"></main>

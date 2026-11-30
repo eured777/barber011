@@ -416,13 +416,14 @@
       acc.className = "avatar";
       acc.innerHTML = `<span>${esc(initials(s.name))}</span>`;
       acc.setAttribute("aria-label", `Minha conta: ${s.name}`);
-      acc.href = "#/meus-agendamentos";
+      acc.href = "#";
     } else {
       acc.className = "pill";
       acc.textContent = "Entrar";
       acc.setAttribute("aria-label", "Entrar");
       acc.href = "#/entrar";
     }
+    renderAccountPanel(s);
     document.getElementById("menu-logout").hidden = !s;
     document.getElementById("menu-login").hidden = !!s;
     const navAdmin = document.getElementById("nav-admin");
@@ -1498,6 +1499,65 @@
       return;
     }
     setMenu(false);
+  });
+
+  // ---------- painel da conta (ícone de usuário, canto superior direito) ----------
+  const accountBtn = document.getElementById("account");
+  const accPanel = document.getElementById("account-panel");
+  const accountState = { reveal: false };
+
+  // Esconde pelo menos metade de cada dado; espaços ficam para manter a leitura
+  function maskData(text) {
+    const s = String(text);
+    const visible = Math.max(1, Math.floor(s.length / 2) - 1);
+    return s
+      .split("")
+      .map((ch, i) => (i < visible || ch === " " ? ch : "•"))
+      .join("");
+  }
+  function setAccountOpen(open) {
+    accPanel.hidden = !open;
+    accountBtn.setAttribute("aria-expanded", String(open));
+  }
+  function renderAccountPanel(s) {
+    if (!s) {
+      accPanel.innerHTML = "";
+      setAccountOpen(false);
+      return;
+    }
+    const role = s.role === "admin" ? "Administrador" : "Cliente";
+    const show = (v) => (accountState.reveal ? esc(v) : esc(maskData(v)));
+    accPanel.innerHTML = `
+      <p class="menu-label" style="margin:0">Sua conta</p>
+      <div class="acc-row"><small>Nome</small><strong>${show(s.name)}</strong></div>
+      <div class="acc-row"><small>Perfil</small><strong>${esc(role)}</strong></div>
+      <div class="acc-row"><small>E-mail</small><strong>${show(s.email)}</strong></div>
+      <div class="acc-actions">
+        <button type="button" class="btn-soft" id="acc-reveal">${accountState.reveal ? "Ocultar dados" : "Mostrar dados"}</button>
+        <button type="button" class="btn-soft danger" id="acc-logout">Sair</button>
+      </div>`;
+    document.getElementById("acc-reveal").addEventListener("click", () => {
+      accountState.reveal = !accountState.reveal;
+      renderAccountPanel(getSession());
+    });
+    document.getElementById("acc-logout").addEventListener("click", () => {
+      setAccountOpen(false);
+      logout();
+    });
+  }
+  accountBtn.addEventListener("click", (e) => {
+    // Sem login o ícone segue para Entrar; com login abre o painel
+    if (!getSession()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    accountState.reveal = false;
+    setAccountOpen(accPanel.hidden);
+    renderAccountPanel(getSession());
+  });
+  document.addEventListener("click", (e) => {
+    // composedPath: o botão clicado pode já ter sido redesenhado; o caminho do clique não muda
+    const path = e.composedPath();
+    if (!accPanel.hidden && !path.includes(accPanel) && !path.includes(accountBtn)) setAccountOpen(false);
   });
 
   // ---------- roteamento por hash ----------

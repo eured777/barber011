@@ -1,0 +1,40 @@
+/* Painel da conta: abre ao tocar no ícone de usuário, no canto superior direito. */
+.account-wrap {
+  position: relative;
+}
+.account-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 40;
+  width: min(18rem, 86vw);
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--card, #1d1a16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.account-panel[hidden] {
+  display: none;
+}
+.acc-row small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #9a9488);
+}
+.acc-row strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--foreground, inherit);
+  word-break: break-all;
+}
+.acc-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
