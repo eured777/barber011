@@ -35,3 +35,13 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Chaves, credenciais e configuração local de deploy (nunca versionar)
+*.pem
+*.key
+*.p12
+secrets.*
+credentials.*
+.vercel/
+.supabase/
+.env.local
