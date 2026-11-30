@@ -424,7 +424,6 @@
       acc.href = "#/entrar";
     }
     renderAccountPanel(s);
-    document.getElementById("menu-logout").hidden = !s;
     document.getElementById("menu-login").hidden = !!s;
     const navAdmin = document.getElementById("nav-admin");
     navAdmin.hidden = !isAdmin();
@@ -1296,10 +1295,38 @@
   }
 
   // ---------- Configurações, Sobre e Fale conosco ----------
+  // Editar perfil: nome, apelido e WhatsApp. O e-mail de acesso não muda (contas de teste fixas).
+  function perfilBlock() {
+    const s = getSession();
+    if (!s)
+      return `<h3 class="section-title">Meu perfil</h3>
+        <p class="empty">Entre na sua conta para editar seu perfil.</p>`;
+    const p = getProfile() ?? {};
+    return `
+      <h3 class="section-title">Meu perfil</h3>
+      <form class="card" id="perfil-form" novalidate style="display:grid;gap:0.6rem">
+        <label class="hint" style="display:grid;gap:0.35rem">Nome
+          <input class="field" id="pf-name" value="${esc(s.name)}" />
+        </label>
+        <label class="hint" style="display:grid;gap:0.35rem">Apelido (como o barbeiro te conhece)
+          <input class="field" id="pf-nick" value="${esc(p.nickname ?? "")}" />
+        </label>
+        <label class="hint" style="display:grid;gap:0.35rem">WhatsApp (com DDD)
+          <input class="field" id="pf-phone" inputmode="numeric" value="${esc(p.phone ? formatPhone(p.phone) : "")}" />
+        </label>
+        <label class="hint" style="display:grid;gap:0.35rem">E-mail de acesso (não pode ser trocado aqui)
+          <input class="field" value="${esc(s.email)}" disabled />
+        </label>
+        <button type="submit" class="btn-gold">Salvar perfil</button>
+      </form>`;
+  }
+
   function renderConfiguracoes() {
     const dark = currentTheme() === "dark";
     app.innerHTML = `
       ${pageHead("Configurações", "Deixe o app do seu jeito", "hero")}
+
+      ${perfilBlock()}
 
       <h3 class="section-title">Aparência</h3>
       <label class="setting" for="tema-escuro">
@@ -1347,6 +1374,25 @@
         renderConfiguracoes();
       }),
     );
+
+    const perfilForm = document.getElementById("perfil-form");
+    if (perfilForm) {
+      const phoneIn = document.getElementById("pf-phone");
+      phoneIn.addEventListener("input", () => (phoneIn.value = formatPhone(phoneIn.value)));
+      perfilForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("pf-name").value.trim();
+        const nickname = document.getElementById("pf-nick").value.trim();
+        const phone = document.getElementById("pf-phone").value;
+        if (!name) return toast("Informe seu nome");
+        if (phone && !isValidWhatsApp(phone)) return toast("Informe o WhatsApp com DDD");
+        save(KEYS.profile, { name, nickname, phone: digits(phone) });
+        setSession({ ...getSession(), name });
+        toast("Perfil salvo");
+        renderAccount();
+        renderConfiguracoes();
+      });
+    }
   }
 
   function renderSobre() {
@@ -1490,21 +1536,13 @@
     if (!menuPanel.hidden && !menuPanel.contains(e.target)) setMenu(false);
   });
   menuPanel.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (!a) return;
-    if (a.id === "menu-logout") {
-      e.preventDefault();
-      setMenu(false);
-      logout();
-      return;
-    }
-    setMenu(false);
+    if (e.target.closest("a")) setMenu(false);
   });
 
   // ---------- painel da conta (ícone de usuário, canto superior direito) ----------
   const accountBtn = document.getElementById("account");
   const accPanel = document.getElementById("account-panel");
-  const accountState = { reveal: false };
+  const accountState = { reveal: false, asking: false };
 
   // Esconde pelo menos metade de cada dado; espaços ficam para manter a leitura
   function maskData(text) {
@@ -1518,6 +1556,11 @@
   function setAccountOpen(open) {
     accPanel.hidden = !open;
     accountBtn.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      // Ao fechar, os dados voltam a ficar cobertos
+      accountState.reveal = false;
+      accountState.asking = false;
+    }
   }
   function renderAccountPanel(s) {
     if (!s) {
@@ -1527,19 +1570,66 @@
     }
     const role = s.role === "admin" ? "Administrador" : "Cliente";
     const show = (v) => (accountState.reveal ? esc(v) : esc(maskData(v)));
+    let action;
+    if (accountState.reveal) {
+      action = `<button type="button" class="btn-soft" id="acc-hide">Ocultar dados</button>`;
+    } else if (accountState.asking) {
+      action = `<form id="acc-pass-form" novalidate style="display:grid;gap:0.5rem">
+          <label class="hint" for="acc-pass">Digite sua senha para mostrar os dados</label>
+          <input class="field" id="acc-pass" type="password" autocomplete="current-password" />
+          <div class="acc-actions">
+            <button type="submit" class="btn-gold" style="flex:1">Confirmar</button>
+            <button type="button" class="btn-soft" id="acc-cancel">Cancelar</button>
+          </div>
+        </form>`;
+    } else {
+      action = `<button type="button" class="btn-soft" id="acc-ask">Mostrar dados</button>`;
+    }
     accPanel.innerHTML = `
       <p class="menu-label" style="margin:0">Sua conta</p>
       <div class="acc-row"><small>Nome</small><strong>${show(s.name)}</strong></div>
       <div class="acc-row"><small>Perfil</small><strong>${esc(role)}</strong></div>
       <div class="acc-row"><small>E-mail</small><strong>${show(s.email)}</strong></div>
-      <div class="acc-actions">
-        <button type="button" class="btn-soft" id="acc-reveal">${accountState.reveal ? "Ocultar dados" : "Mostrar dados"}</button>
-        <button type="button" class="btn-soft danger" id="acc-logout">Sair</button>
-      </div>`;
-    document.getElementById("acc-reveal").addEventListener("click", () => {
-      accountState.reveal = !accountState.reveal;
-      renderAccountPanel(getSession());
-    });
+      <div class="acc-actions">${action}</div>
+      <div class="acc-actions"><button type="button" class="btn-soft danger" id="acc-logout">Sair da conta</button></div>`;
+
+    const hideBtn = document.getElementById("acc-hide");
+    if (hideBtn)
+      hideBtn.addEventListener("click", () => {
+        accountState.reveal = false;
+        renderAccountPanel(getSession());
+      });
+    const askBtn = document.getElementById("acc-ask");
+    if (askBtn)
+      askBtn.addEventListener("click", () => {
+        accountState.asking = true;
+        renderAccountPanel(getSession());
+        document.getElementById("acc-pass")?.focus();
+      });
+    const cancelBtn = document.getElementById("acc-cancel");
+    if (cancelBtn)
+      cancelBtn.addEventListener("click", () => {
+        accountState.asking = false;
+        renderAccountPanel(getSession());
+      });
+    const passForm = document.getElementById("acc-pass-form");
+    if (passForm)
+      passForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pass = document.getElementById("acc-pass").value;
+        const cur = getSession();
+        const acc = CFG.testAccounts.find((a) => a.email === cur.email);
+        let ok = false;
+        try {
+          ok = !!acc && (await sha256Hex(pass)) === acc.passHash;
+        } catch {
+          ok = false;
+        }
+        if (!ok) return toast("Senha incorreta");
+        accountState.reveal = true;
+        accountState.asking = false;
+        renderAccountPanel(getSession());
+      });
     document.getElementById("acc-logout").addEventListener("click", () => {
       setAccountOpen(false);
       logout();
