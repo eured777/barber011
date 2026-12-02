@@ -107,7 +107,8 @@ button, input { font: inherit; }
   line-height: 1;
   white-space: nowrap;
 }
-.brand { background: var(--gradient-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand { background: none; }
+.brand img { display: block; height: 2.9rem; width: auto; }
 
 .icon-btn {
   position: relative;
