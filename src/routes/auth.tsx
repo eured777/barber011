@@ -19,10 +19,10 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Entrar — RED DO CORTE" },
-      { name: "description", content: "Entre ou crie sua conta na RED DO CORTE para agendar seu horário." },
-      { property: "og:title", content: "Entrar — RED DO CORTE" },
-      { property: "og:description", content: "Entre ou crie sua conta na RED DO CORTE para agendar seu horário." },
+      { title: "Entrar — NA RÉGUA" },
+      { name: "description", content: "Entre ou crie sua conta na NA RÉGUA para agendar seu horário." },
+      { property: "og:title", content: "Entrar — NA RÉGUA" },
+      { property: "og:description", content: "Entre ou crie sua conta na NA RÉGUA para agendar seu horário." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

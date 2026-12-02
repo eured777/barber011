@@ -1,5 +1,5 @@
 /*
- * RED DO CORTE — lógica do site (HTML/CSS/JS puros).
+ * NA RÉGUA — lógica do site (HTML/CSS/JS puros).
  * Dados base ficam em config.js (window.RDC_CONFIG).
  * MODO DE TESTE: sem servidor. Login, agendamentos, avisos e ajustes do barbeiro
  * (dias, horários, dias fechados e valores) ficam no localStorage DESTE navegador.
@@ -1426,7 +1426,7 @@
   function renderFaleConosco() {
     const c = contact();
     const waLink = c.whatsapp
-      ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da RED DO CORTE.")}`
+      ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da NA RÉGUA.")}`
       : null;
     const row = (ic, label, value, href) => {
       const body = `

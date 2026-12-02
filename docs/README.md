@@ -1,4 +1,4 @@
-# Site RED DO CORTE (HTML, CSS e JS)
+# Site NA RÉGUA (HTML, CSS e JS)
 
 Este é o site publicado no Vercel. A pasta `docs/` é a raiz do deploy (configurada no projeto do Vercel).
 
