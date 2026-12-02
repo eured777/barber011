@@ -10,10 +10,10 @@ import { goldButtonClass } from "@/components/app/ui-classes";
 export const Route = createFileRoute("/fale-conosco")({
   head: () => ({
     meta: [
-      { title: "Fale conosco — NA RÉGUA" },
-      { name: "description", content: "Fale com o barbeiro da NA RÉGUA pelo WhatsApp e veja horário e endereço." },
-      { property: "og:title", content: "Fale conosco — NA RÉGUA" },
-      { property: "og:description", content: "Fale com o barbeiro da NA RÉGUA pelo WhatsApp e veja horário e endereço." },
+      { title: "Fale conosco — RED DO CORTE" },
+      { name: "description", content: "Fale com o barbeiro da RED DO CORTE pelo WhatsApp e veja horário e endereço." },
+      { property: "og:title", content: "Fale conosco — RED DO CORTE" },
+      { property: "og:description", content: "Fale com o barbeiro da RED DO CORTE pelo WhatsApp e veja horário e endereço." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/fale-conosco")({
 function FaleConosco() {
   const { whatsapp, whatsappLabel, instagram, address, hours } = SHOP_CONTACT;
   const waLink = whatsapp
-    ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da NA RÉGUA.")}`
+    ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da RED DO CORTE.")}`
     : null;
 
   return (

@@ -17,10 +17,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/agendar")({
   head: () => ({
     meta: [
-      { title: "Agendar horário — NA RÉGUA" },
-      { name: "description", content: "Escolha serviço, barbeiro, dia e horário na NA RÉGUA." },
-      { property: "og:title", content: "Agendar horário — NA RÉGUA" },
-      { property: "og:description", content: "Escolha serviço, barbeiro, dia e horário na NA RÉGUA." },
+      { title: "Agendar horário — RED DO CORTE" },
+      { name: "description", content: "Escolha serviço, barbeiro, dia e horário na RED DO CORTE." },
+      { property: "og:title", content: "Agendar horário — RED DO CORTE" },
+      { property: "og:description", content: "Escolha serviço, barbeiro, dia e horário na RED DO CORTE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

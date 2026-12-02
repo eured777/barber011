@@ -9,10 +9,10 @@ import { goldButtonClass, sectionTitleClass } from "@/components/app/ui-classes"
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
-      { title: "Sobre — NA RÉGUA" },
-      { name: "description", content: "Conheça a história da barbearia NA RÉGUA e o nosso jeito de cuidar do seu visual." },
-      { property: "og:title", content: "Sobre — NA RÉGUA" },
-      { property: "og:description", content: "Conheça a história da barbearia NA RÉGUA e o nosso jeito de cuidar do seu visual." },
+      { title: "Sobre — RED DO CORTE" },
+      { name: "description", content: "Conheça a história da barbearia RED DO CORTE e o nosso jeito de cuidar do seu visual." },
+      { property: "og:title", content: "Sobre — RED DO CORTE" },
+      { property: "og:description", content: "Conheça a história da barbearia RED DO CORTE e o nosso jeito de cuidar do seu visual." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

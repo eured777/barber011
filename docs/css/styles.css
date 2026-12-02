@@ -1,5 +1,5 @@
 /*
- * NA RÉGUA — estilo (HTML/CSS/JS puros).
+ * RED DO CORTE — estilo (HTML/CSS/JS puros).
  * Cores, fontes, raios e sombras copiados dos tokens do projeto Lovable (tema escuro).
  * Todas as cores são oklch, como no projeto original.
  */
@@ -7,50 +7,44 @@
 /* ---------- tokens ---------- */
 :root {
   --radius: 1rem;
-  --background: oklch(0.12 0 0);
-  --foreground: oklch(0.96 0.003 90);
-  --card: oklch(0.165 0.002 90);
-  --card-foreground: oklch(0.96 0.003 90);
-  --primary: oklch(0.78 0.11 84);
-  --primary-foreground: oklch(0.14 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(0.95 0.003 90);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.72 0.006 90);
-  --accent: oklch(0.26 0.02 84);
-  --destructive: oklch(0.62 0.21 25);
-  --success: oklch(0.74 0.12 155);
-  --border: oklch(0.78 0.11 84 / 18%);
+  --background: oklch(0.13 0.004 70);
+  --foreground: oklch(0.97 0.004 85);
+  --card: oklch(0.18 0.005 70);
+  --card-foreground: oklch(0.97 0.004 85);
+  --primary: oklch(0.8 0.12 83);
+  --primary-foreground: oklch(0.15 0.01 70);
+  --secondary: oklch(0.22 0.006 70);
+  --secondary-foreground: oklch(0.95 0.004 85);
+  --muted: oklch(0.22 0.006 70);
+  --muted-foreground: oklch(0.7 0.01 80);
+  --accent: oklch(0.27 0.02 80);
+  --destructive: oklch(0.65 0.2 25);
+  --success: oklch(0.72 0.13 155);
+  --border: oklch(0.8 0.12 83 / 16%);
   --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.78 0.11 84);
+  --ring: oklch(0.8 0.12 83);
 
-  --gold: oklch(0.78 0.11 84);
-  --gold-light: oklch(0.92 0.07 90);
-  --gold-deep: oklch(0.6 0.1 76);
-  --navy: oklch(0.36 0.1 262);
-  --red: oklch(0.55 0.21 25);
-  --pearl: oklch(0.96 0.003 90);
-  --stripe: repeating-linear-gradient(115deg, var(--red) 0 7px, var(--pearl) 7px 10px, var(--navy) 10px 17px);
-  --on-photo: oklch(0.99 0.003 0);
+  --gold: oklch(0.8 0.12 83);
+  --gold-light: oklch(0.9 0.09 92);
+  --gold-deep: oklch(0.62 0.11 70);
+  --on-photo: oklch(0.99 0.003 85);
   --photo-accent: oklch(0.8 0.12 83);
   --photo-chip: oklch(0 0 0 / 40%);
-  --nav-icon: oklch(0.97 0.004 0 / 70%);
-  --glass: oklch(0.12 0 0 / 80%);
-  --glass-border: oklch(0.78 0.11 84 / 22%);
+  --nav-icon: oklch(0.97 0.004 85 / 70%);
+  --glass: oklch(0.14 0.004 70 / 78%);
+  --glass-border: oklch(0.8 0.12 83 / 22%);
 
   --gradient-gold: linear-gradient(100deg, var(--gold-deep), var(--gold) 45%, var(--gold-light));
   --gradient-gold-text: var(--gradient-gold);
   --gradient-photo: linear-gradient(90deg, oklch(0 0 0 / 92%) 0%, oklch(0 0 0 / 70%) 40%, oklch(0 0 0 / 10%) 100%);
   --gradient-photo-up: linear-gradient(0deg, oklch(0 0 0 / 95%) 0%, oklch(0 0 0 / 55%) 45%, oklch(0 0 0 / 15%) 100%);
-  --gradient-page:
-    radial-gradient(120% 55% at 50% -12%, oklch(0.36 0.1 262 / 28%), transparent 62%),
-    radial-gradient(60% 40% at 95% 0%, oklch(0.78 0.11 84 / 10%), transparent 70%);
-  --gradient-card: linear-gradient(100deg, oklch(0.2 0 0), oklch(0.14 0 0));
-  --gradient-head: linear-gradient(100deg, oklch(0.26 0.06 262), oklch(0.12 0 0));
+  --gradient-page: radial-gradient(120% 60% at 50% -10%, oklch(0.8 0.12 83 / 10%), transparent 60%);
+  --gradient-card: linear-gradient(100deg, oklch(0.2 0.01 70), oklch(0.14 0.005 70));
+  --gradient-head: linear-gradient(100deg, oklch(0.25 0.03 70), oklch(0.13 0.004 70));
 
   --shadow-card: 0 24px 48px -24px oklch(0 0 0 / 80%);
   --shadow-gold: 0 10px 28px -12px oklch(0.8 0.12 83 / 55%);
-  --shadow-bubble: 0 14px 34px -12px oklch(0 0 0 / 85%), 0 0 0 1px oklch(0.78 0.11 84 / 14%);
+  --shadow-bubble: 0 14px 34px -12px oklch(0 0 0 / 85%), 0 0 0 1px oklch(0.8 0.12 83 / 14%);
   --shadow-bar: 0 -16px 34px -18px oklch(0 0 0 / 90%);
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -113,8 +107,7 @@ button, input { font: inherit; }
   line-height: 1;
   white-space: nowrap;
 }
-.brand { background: none; }
-.brand img { display: block; height: 1.8rem; width: auto; border-radius: 0.3rem; }
+.brand { background: var(--gradient-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .icon-btn {
   position: relative;
@@ -275,8 +268,8 @@ button, input { font: inherit; }
   border-radius: 1.5rem;
   box-shadow: var(--shadow-card);
   background:
-    radial-gradient(80% 90% at 80% 20%, oklch(0.36 0.1 262 / 45%), transparent 60%),
-    linear-gradient(135deg, oklch(0.22 0 0), oklch(0.12 0 0));
+    radial-gradient(80% 90% at 80% 20%, oklch(0.8 0.12 83 / 35%), transparent 60%),
+    linear-gradient(135deg, oklch(0.25 0.03 70), oklch(0.13 0.004 70));
   animation: rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero .photo-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
@@ -603,33 +596,31 @@ button, input { font: inherit; }
 
 /* ---------- tema branco (escolhido em Configurações) ---------- */
 html.light {
-  --background: oklch(0.985 0.002 90);
-  --foreground: oklch(0.16 0 0);
+  --background: oklch(0.975 0.006 85);
+  --foreground: oklch(0.19 0.008 70);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.58 0.11 80);
-  --primary-foreground: oklch(0.15 0.01 0);
-  --secondary: oklch(0.94 0.008 0);
-  --secondary-foreground: oklch(0.22 0.008 0);
-  --muted: oklch(0.94 0.008 0);
-  --muted-foreground: oklch(0.45 0.008 90);
-  --accent: oklch(0.94 0.03 84);
-  --destructive: oklch(0.52 0.21 25);
-  --success: oklch(0.52 0.12 155);
-  --border: oklch(0.58 0.11 80 / 24%);
-  --input: oklch(0.16 0 0 / 12%);
-  --ring: oklch(0.58 0.11 80);
-  --nav-icon: oklch(0.16 0 0 / 65%);
-  --glass: oklch(0.99 0 0 / 88%);
-  --glass-border: oklch(0.58 0.11 80 / 32%);
-  --navy: oklch(0.36 0.1 262);
-  --red: oklch(0.52 0.21 25);
-  --gradient-gold-text: linear-gradient(100deg, oklch(0.45 0.09 72), oklch(0.56 0.11 80) 50%, oklch(0.62 0.11 84));
-  --gradient-page: radial-gradient(120% 55% at 50% -12%, oklch(0.36 0.1 262 / 12%), transparent 62%);
-  --shadow-card: 0 22px 44px -26px oklch(0.2 0 0 / 35%);
-  --shadow-gold: 0 10px 26px -12px oklch(0.6 0.11 80 / 55%);
-  --shadow-bubble: 0 14px 34px -14px oklch(0.2 0 0 / 30%), 0 0 0 1px oklch(0.58 0.11 80 / 20%);
-  --shadow-bar: 0 -12px 30px -18px oklch(0.2 0 0 / 35%);
+  --card-foreground: oklch(0.19 0.008 70);
+  --primary: oklch(0.58 0.12 72);
+  --primary-foreground: oklch(0.15 0.01 70);
+  --secondary: oklch(0.94 0.008 85);
+  --secondary-foreground: oklch(0.22 0.008 70);
+  --muted: oklch(0.94 0.008 85);
+  --muted-foreground: oklch(0.46 0.015 75);
+  --accent: oklch(0.93 0.035 85);
+  --destructive: oklch(0.55 0.2 25);
+  --success: oklch(0.52 0.13 155);
+  --border: oklch(0.58 0.12 72 / 22%);
+  --input: oklch(0.2 0.01 70 / 12%);
+  --ring: oklch(0.58 0.12 72);
+  --nav-icon: oklch(0.19 0.008 70 / 62%);
+  --glass: oklch(0.99 0.004 85 / 86%);
+  --glass-border: oklch(0.58 0.12 72 / 30%);
+  --gradient-gold-text: linear-gradient(100deg, oklch(0.45 0.09 65), oklch(0.56 0.12 74) 50%, oklch(0.62 0.12 82));
+  --gradient-page: radial-gradient(120% 60% at 50% -10%, oklch(0.8 0.12 83 / 18%), transparent 60%);
+  --shadow-card: 0 22px 44px -26px oklch(0.3 0.03 70 / 40%);
+  --shadow-gold: 0 10px 26px -12px oklch(0.7 0.13 80 / 60%);
+  --shadow-bubble: 0 14px 34px -14px oklch(0.3 0.03 70 / 30%), 0 0 0 1px oklch(0.58 0.12 72 / 18%);
+  --shadow-bar: 0 -12px 30px -18px oklch(0.3 0.03 70 / 35%);
   color-scheme: light;
 }
 
@@ -763,8 +754,8 @@ html.light {
 .theme-option:active { transform: scale(0.98); }
 .theme-option.on { border-color: var(--primary); background: oklch(0.8 0.12 83 / 10%); box-shadow: var(--shadow-gold); }
 .swatch { position: relative; width: 100%; height: 4rem; overflow: hidden; border-radius: 1rem; border: 1px solid var(--border); }
-.swatch.dark { background: oklch(0.13 0.004 0); }
-.swatch.light { background: oklch(0.975 0.006 0); }
+.swatch.dark { background: oklch(0.13 0.004 70); }
+.swatch.light { background: oklch(0.975 0.006 85); }
 .swatch::before, .swatch::after { content: ""; position: absolute; left: 0.75rem; height: 0.5rem; border-radius: 999px; background: var(--gradient-gold); }
 .swatch::before { top: 0.75rem; right: 0.75rem; }
 .swatch::after { top: 1.75rem; width: 50%; opacity: 0.5; }
@@ -774,8 +765,8 @@ html.light {
 
 /* ---------- sobre e fale conosco ---------- */
 .rule { display: block; width: 3rem; height: 1px; margin-top: 0.5rem; background: var(--gradient-gold); }
-.story { margin-top: 1rem; display: grid; gap: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: oklch(0.97 0.004 0 / 85%); }
-.light .story, html.light .story { color: oklch(0.19 0.008 0 / 85%); }
+.story { margin-top: 1rem; display: grid; gap: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: oklch(0.97 0.004 85 / 85%); }
+.light .story, html.light .story { color: oklch(0.19 0.008 70 / 85%); }
 .highlight { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 1.5rem; background: var(--card); }
 .highlight .ico { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid oklch(0.8 0.12 83 / 40%); color: var(--primary); }
 .highlight .ico svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -861,33 +852,4 @@ a.contact-row:active { transform: scale(0.98); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-/* ---------- marca Na Régua ---------- */
-/* faixa do poste (vermelho, prata e azul) no rodapé do topo */
-.topbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  background: var(--stripe);
-  opacity: 0.9;
-}
-.hero-title img {
-  display: block;
-  width: min(17rem, 78%);
-  height: auto;
-  border-radius: 0.6rem;
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
-}
-.about-logo { display: flex; justify-content: center; margin: 0.5rem 0 0; }
-.about-logo img {
-  width: 7.5rem;
-  height: 7.5rem;
-  border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-gold);
 }

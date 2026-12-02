@@ -51,7 +51,7 @@ html.fs-lg {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--muted-foreground, #a1a1a6);
+  color: var(--muted-foreground, #9a9488);
   padding: 0.2rem 0;
 }
 .cal-grid > span {
@@ -79,20 +79,20 @@ html.fs-lg {
   cursor: default;
 }
 .cal-day.today {
-  border-color: var(--primary, #c9a24b);
+  border-color: var(--primary, #d4a24c);
 }
 .cal-day.off {
-  color: var(--muted-foreground, #a1a1a6);
+  color: var(--muted-foreground, #9a9488);
   text-decoration: line-through;
   opacity: 0.55;
 }
 .cal-day.closed {
-  color: #d9383f;
+  color: #e5484d;
   text-decoration: line-through;
 }
 .cal-day.sel {
-  background: var(--gradient-gold, var(--primary, #c9a24b));
-  color: #0d0d0d;
+  background: var(--gradient-gold, var(--primary, #d4a24c));
+  color: #141210;
   border-color: transparent;
   text-decoration: none;
 }
@@ -104,10 +104,10 @@ html.fs-lg {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--primary, #c9a24b);
+  background: var(--primary, #d4a24c);
 }
 .cal-day.sel .dot {
-  background: #0d0d0d;
+  background: #141210;
 }
 .cal-legend {
   display: flex;
@@ -115,7 +115,7 @@ html.fs-lg {
   gap: 0.9rem;
   margin: 0.7rem 0 0;
   font-size: 0.72rem;
-  color: var(--muted-foreground, #a1a1a6);
+  color: var(--muted-foreground, #9a9488);
 }
 .cal-legend span {
   display: inline-flex;
@@ -129,14 +129,14 @@ html.fs-lg {
   border-radius: 0.2rem;
 }
 .lg-open {
-  background: var(--primary, #c9a24b);
+  background: var(--primary, #d4a24c);
 }
 .lg-off {
-  background: var(--muted-foreground, #a1a1a6);
+  background: var(--muted-foreground, #9a9488);
   opacity: 0.55;
 }
 .lg-closed {
-  background: #d9383f;
+  background: #e5484d;
 }
 .pencil {
   width: 1.9rem;
@@ -145,7 +145,7 @@ html.fs-lg {
   border-radius: 999px;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
   background: transparent;
-  color: var(--primary, #c9a24b);
+  color: var(--primary, #d4a24c);
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -89,7 +89,7 @@
   --shadow-bar: var(--shadow-bar);
 }
 
-/* NA RÉGUA: tema escuro, detalhes em branco e dourado */
+/* RED DO CORTE: tema escuro, detalhes em branco e dourado */
 :root {
   --radius: 1rem;
   --background: oklch(0.13 0.004 70);

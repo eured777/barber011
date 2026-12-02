@@ -21,10 +21,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   },
   head: () => ({
     meta: [
-      { title: "Painel do barbeiro — NA RÉGUA" },
-      { name: "description", content: "Agenda do dia, clientes e status dos atendimentos da NA RÉGUA." },
-      { property: "og:title", content: "Painel do barbeiro — NA RÉGUA" },
-      { property: "og:description", content: "Agenda do dia, clientes e status dos atendimentos da NA RÉGUA." },
+      { title: "Painel do barbeiro — RED DO CORTE" },
+      { name: "description", content: "Agenda do dia, clientes e status dos atendimentos da RED DO CORTE." },
+      { property: "og:title", content: "Painel do barbeiro — RED DO CORTE" },
+      { property: "og:description", content: "Agenda do dia, clientes e status dos atendimentos da RED DO CORTE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

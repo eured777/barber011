@@ -1,4 +1,4 @@
-export const APP_NAME = "NA RÉGUA";
+export const APP_NAME = "RED DO CORTE";
 
 // Contato e informações da barbearia exibidos em "Fale conosco" e "Sobre".
 // null = ainda não informado (o cartão aparece como "A definir").

@@ -7,7 +7,7 @@
 - [x] Painel do barbeiro (login de administrador) para gerir agendamentos
 - [x] Barra inferior fixa, largura total, conteúdo não passa por cima nem por baixo
 - [x] Conta do barbeiro (admin) e conta de teste criadas
-- [x] Nome NA RÉGUA
+- [x] Nome RED DO CORTE
 - [x] Menu dos 3 riscos: Configurações (tema preto/branco), Sobre, Fale conosco
 - [ ] Sobre: história real da barbearia (aguardando texto)
 - [ ] Fale conosco: endereço e Instagram reais (aguardando); WhatsApp (91) 99926-6351

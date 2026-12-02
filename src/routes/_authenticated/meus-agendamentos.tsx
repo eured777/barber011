@@ -26,10 +26,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/meus-agendamentos")({
   head: () => ({
     meta: [
-      { title: "Meus agendamentos — NA RÉGUA" },
-      { name: "description", content: "Veja seus próximos horários na NA RÉGUA e cancele se precisar." },
-      { property: "og:title", content: "Meus agendamentos — NA RÉGUA" },
-      { property: "og:description", content: "Veja seus próximos horários na NA RÉGUA e cancele se precisar." },
+      { title: "Meus agendamentos — RED DO CORTE" },
+      { name: "description", content: "Veja seus próximos horários na RED DO CORTE e cancele se precisar." },
+      { property: "og:title", content: "Meus agendamentos — RED DO CORTE" },
+      { property: "og:description", content: "Veja seus próximos horários na RED DO CORTE e cancele se precisar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
