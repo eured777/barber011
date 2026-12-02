@@ -11,10 +11,10 @@ import { formatBRL, formatDuration } from "@/lib/schedule";
 export const Route = createFileRoute("/servicos")({
   head: () => ({
     meta: [
-      { title: "Serviços e preços — RED DO CORTE" },
-      { name: "description", content: "Corte, barba, combo e sobrancelha: veja preços e duração na RED DO CORTE." },
-      { property: "og:title", content: "Serviços e preços — RED DO CORTE" },
-      { property: "og:description", content: "Corte, barba, combo e sobrancelha: veja preços e duração na RED DO CORTE." },
+      { title: "Serviços e preços — NA RÉGUA" },
+      { name: "description", content: "Corte, barba, combo e sobrancelha: veja preços e duração na NA RÉGUA." },
+      { property: "og:title", content: "Serviços e preços — NA RÉGUA" },
+      { property: "og:description", content: "Corte, barba, combo e sobrancelha: veja preços e duração na NA RÉGUA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -1,4 +1,4 @@
-// Classes compartilhadas no estilo RED DO CORTE.
+// Classes compartilhadas no estilo NA RÉGUA.
 export const fieldClass =
   "h-12 w-full rounded-2xl border border-input bg-secondary px-4 text-base text-foreground placeholder:text-muted-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring/40";
 export const goldButtonClass =

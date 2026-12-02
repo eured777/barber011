@@ -14,7 +14,7 @@
   overflow: hidden;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
   background: var(--card, rgba(255, 255, 255, 0.03));
-  color: var(--muted-foreground, #9a9488);
+  color: var(--muted-foreground, #a1a1a6);
   font: inherit;
   display: flex;
   align-items: center;

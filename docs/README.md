@@ -1,4 +1,4 @@
-# Site RED DO CORTE (HTML, CSS e JS)
+# Site Na Régua (HTML, CSS e JS)
 
 Este é o site publicado no Vercel. A pasta `docs/` é a raiz do deploy (configurada no projeto do Vercel).
 
@@ -17,7 +17,7 @@ docs/
   js/
     config.js           dados da barbearia: serviços, horários, contato e contas de teste
     app.js              telas, agendamento, painel do barbeiro e demais funções
-  img/                  fotos opcionais (o config.js diz quais arquivos usar)
+  img/                  logo da marca e fotos opcionais (o config.js diz quais usar)
 ```
 
 ## Telas (dentro de index.html)

@@ -1,5 +1,5 @@
 /*
- * RED DO CORTE — lógica do site (HTML/CSS/JS puros).
+ * Na Régua — lógica do site (HTML/CSS/JS puros).
  * Dados base ficam em config.js (window.RDC_CONFIG).
  * MODO DE TESTE: sem servidor. Login, agendamentos, avisos e ajustes do barbeiro
  * (dias, horários, dias fechados e valores) ficam no localStorage DESTE navegador.
@@ -454,7 +454,7 @@
         ${photo("hero")}
         <div class="hero-text">
           <p class="hero-kicker">Barbearia</p>
-          <h1 class="hero-title">${esc(CFG.shopName)}</h1>
+          <h1 class="hero-title"><img src="img/logo-nome.png" alt="${esc(CFG.shopName)}" width="1040" height="150" /></h1>
           <div class="hero-meta">
             <span>${smallIcon("clock")} ${esc(hoursLabel())}</span>
             <span>${smallIcon("pin")} Atendimento com hora marcada</span>
@@ -1400,6 +1400,8 @@
     app.innerHTML = `
       ${pageHead("Sobre", "A nossa história", "hero")}
 
+      <div class="about-logo"><img src="img/logo-marca.png" alt="Logo Na Régua" width="512" height="512" /></div>
+
       <h3 class="section-title">Quem somos</h3>
       <span class="rule"></span>
       <div class="story">
@@ -1426,7 +1428,7 @@
   function renderFaleConosco() {
     const c = contact();
     const waLink = c.whatsapp
-      ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da RED DO CORTE.")}`
+      ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo app da Na Régua.")}`
       : null;
     const row = (ic, label, value, href) => {
       const body = `

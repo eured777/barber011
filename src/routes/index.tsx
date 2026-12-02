@@ -12,10 +12,10 @@ import { useAuth } from "@/lib/auth-context";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "RED DO CORTE — Agende seu horário" },
-      { name: "description", content: "Agende corte, barba e combo na RED DO CORTE e acompanhe seus horários." },
-      { property: "og:title", content: "RED DO CORTE — Agende seu horário" },
-      { property: "og:description", content: "Agende corte, barba e combo na RED DO CORTE e acompanhe seus horários." },
+      { title: "NA RÉGUA — Agende seu horário" },
+      { name: "description", content: "Agende corte, barba e combo na NA RÉGUA e acompanhe seus horários." },
+      { property: "og:title", content: "NA RÉGUA — Agende seu horário" },
+      { property: "og:description", content: "Agende corte, barba e combo na NA RÉGUA e acompanhe seus horários." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -30,7 +30,7 @@ function Index() {
   return (
     <div className="px-5 pt-5">
       <section className="relative h-56 animate-rise overflow-hidden rounded-[2rem] border border-glass-border shadow-card">
-        <img src={heroImg} alt="Interior da barbearia RED DO CORTE" className="absolute inset-0 size-full object-cover" />
+        <img src={heroImg} alt="Interior da barbearia NA RÉGUA" className="absolute inset-0 size-full object-cover" />
         <span aria-hidden className="absolute inset-0 bg-photo-fade-up" />
         <div className="absolute inset-x-5 bottom-5">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-photo-accent">Barbearia</p>

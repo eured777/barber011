@@ -10,10 +10,10 @@ import { setTheme, useTheme } from "@/lib/theme";
 export const Route = createFileRoute("/configuracoes")({
   head: () => ({
     meta: [
-      { title: "Configurações — RED DO CORTE" },
-      { name: "description", content: "Escolha o tema preto ou branco do app RED DO CORTE." },
-      { property: "og:title", content: "Configurações — RED DO CORTE" },
-      { property: "og:description", content: "Escolha o tema preto ou branco do app RED DO CORTE." },
+      { title: "Configurações — NA RÉGUA" },
+      { name: "description", content: "Escolha o tema preto ou branco do app NA RÉGUA." },
+      { property: "og:title", content: "Configurações — NA RÉGUA" },
+      { property: "og:description", content: "Escolha o tema preto ou branco do app NA RÉGUA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

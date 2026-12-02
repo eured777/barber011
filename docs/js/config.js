@@ -1,10 +1,10 @@
 /*
- * RED DO CORTE — configuração do site.
+ * Na Régua — configuração do site.
  * Aqui ficam os dados da barbearia: serviços, barbeiros, horários e contato.
  * Para mudar um preço, um nome ou um horário, edite só este arquivo.
  */
 window.RDC_CONFIG = {
-  shopName: "RED DO CORTE",
+  shopName: "Na Régua",
 
   // Horário de atendimento (padrão da barbearia). Minutos desde 00:00.
   // weekdays: 0 = domingo, 1 = segunda ... 6 = sábado
@@ -30,7 +30,7 @@ window.RDC_CONFIG = {
   // Página "Sobre". Texto provisório: troque pela história real da barbearia.
   about: {
     story: [
-      "A RED DO CORTE nasceu da vontade de juntar o corte clássico de barbearia com o estilo de hoje. Começou com uma cadeira, uma navalha e muitos clientes amigos que viraram família.",
+      "A Na Régua nasceu da vontade de juntar o corte clássico de barbearia com o estilo de hoje. Começou com uma cadeira, uma navalha e muitos clientes amigos que viraram família.",
       "Aqui cada atendimento é com hora marcada, sem fila e sem pressa: conversa boa, toalha quente e acabamento na navalha.",
       "Do degradê ao corte social, da barba desenhada à sobrancelha, o nosso compromisso é você sair daqui do jeito que imaginou — ou melhor.",
     ],
