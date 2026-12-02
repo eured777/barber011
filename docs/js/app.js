@@ -1245,6 +1245,13 @@
         }
         <input class="field" id="a-email" placeholder="E-mail" autocomplete="username" />
         <input class="field" id="a-pass" placeholder="Senha" type="password" autocomplete="${creating ? "new-password" : "current-password"}" />
+        ${
+          creating
+            ? `<label class="terms-check"><input type="checkbox" id="a-terms" />
+                 <span>Li e aceito os <a href="#/termos">Termos de uso</a> e a <a href="#/termos">Política de privacidade (LGPD)</a>.</span>
+               </label>`
+            : ""
+        }
         <button class="btn-gold" type="submit">${creating ? "Criar conta" : "Entrar"}</button>
       </form>
 
@@ -1268,7 +1275,11 @@
     if (phone) phone.addEventListener("input", () => (phone.value = formatPhone(phone.value)));
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (authMode.value === "cadastrar") return toast("Criar conta ainda não está ligado. Use as contas de teste.");
+      if (authMode.value === "cadastrar") {
+        const terms = document.getElementById("a-terms");
+        if (!terms || !terms.checked) return toast("Aceite os Termos de uso para criar a conta");
+        return toast("Criar conta ainda não está ligado. Use as contas de teste.");
+      }
       const email = document.getElementById("a-email").value;
       const pass = document.getElementById("a-pass").value;
       if (!(await login(email, pass))) return toast("E-mail ou senha incorretos");
@@ -1648,6 +1659,37 @@
     if (!accPanel.hidden && !path.includes(accPanel) && !path.includes(accountBtn)) setAccountOpen(false);
   });
 
+  // ---------- termos de uso e política de privacidade (LGPD) ----------
+  function renderTermos() {
+    app.innerHTML = `
+      ${pageHead("Termos e privacidade", "Termos de uso e como usamos seus dados", "hero")}
+
+      <section class="card legal" style="margin-top:1.25rem">
+        <h2>Termos de uso</h2>
+        <p><strong>1. Quem somos.</strong> O site é da Na Régua, barbearia, [razão social e CNPJ — preencher].</p>
+        <p><strong>2. O serviço.</strong> Pelo site você consulta serviços e preços, agenda horários e acompanha seus agendamentos e avisos.</p>
+        <p><strong>3. Seu cadastro.</strong> Informe dados verdadeiros e mantenha sua senha em sigilo. Você responde pelo uso da sua conta.</p>
+        <p><strong>4. Agendamentos.</strong> Os horários dependem de disponibilidade. Cancelamentos seguem as regras informadas pela barbearia.</p>
+        <p><strong>5. Uso adequado.</strong> Não use o site para fins ilegais nem tente acessar dados de outras pessoas.</p>
+        <p><strong>6. Alterações.</strong> Podemos atualizar estes termos. Quando a mudança for relevante, pediremos um novo aceite.</p>
+        <p><strong>7. Lei e foro.</strong> Aplicam-se as leis brasileiras. Foro: [comarca — preencher].</p>
+      </section>
+
+      <section class="card legal" style="margin-top:1rem">
+        <h2>Política de privacidade (LGPD)</h2>
+        <p><strong>1. Controlador.</strong> Na Régua, [CNPJ e endereço — preencher]. Contato: [e-mail — preencher]. Encarregado de dados: [nome e contato — preencher].</p>
+        <p><strong>2. Dados coletados.</strong> Nome, apelido, WhatsApp, e-mail, histórico de agendamentos e avisos, e preferências como tema e tamanho da letra.</p>
+        <p><strong>3. Para que usamos.</strong> Criar e manter sua conta, agendar e lembrar seus horários, enviar avisos e atender pelo WhatsApp quando você pedir.</p>
+        <p><strong>4. Base legal.</strong> Execução do serviço que você contratou e seu consentimento, dado ao aceitar estes termos (LGPD, art. 7º, I e V).</p>
+        <p><strong>5. Onde ficam os dados.</strong> No modo de teste, os dados ficam só no navegador de quem usa. Antes de o sistema entrar em produção com servidor, esta política será atualizada.</p>
+        <p><strong>6. Compartilhamento.</strong> Não vendemos seus dados. Compartilhamos apenas com fornecedores necessários ao serviço, como hospedagem, sob contrato de confidencialidade.</p>
+        <p><strong>7. Por quanto tempo.</strong> Pelo tempo da sua conta e, depois, pelo prazo exigido por lei.</p>
+        <p><strong>8. Segurança.</strong> Adotamos medidas técnicas e administrativas razoáveis. Senhas são guardadas de forma criptografada, nunca em texto puro.</p>
+        <p><strong>9. Seus direitos (art. 18).</strong> Você pode pedir confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação dos dados, portabilidade e revogação do consentimento. Faça o pedido pelo contato acima.</p>
+        <p><strong>10. Atualizações.</strong> Esta política pode mudar. A versão vigente fica sempre nesta página.</p>
+      </section>`;
+  }
+
   // ---------- roteamento por hash ----------
   const routes = {
     "": renderHome,
@@ -1659,6 +1701,7 @@
     sobre: renderSobre,
     "fale-conosco": renderFaleConosco,
     entrar: renderEntrar,
+    termos: renderTermos,
     painel: renderPainel,
   };
   const NEEDS_LOGIN = ["agendar", "meus-agendamentos", "notificacoes", "painel"];

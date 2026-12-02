@@ -922,3 +922,18 @@ a.contact-row:active { transform: scale(0.98); }
   opacity: 1;
 }
 
+/* ---------- termos de uso e aceite no cadastro ---------- */
+.terms-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.terms-check input { margin-top: 0.2rem; width: 1.05rem; height: 1.05rem; accent-color: var(--primary); flex-shrink: 0; }
+.terms-check a, .legal a { color: var(--primary); text-decoration: underline; }
+.legal h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; letter-spacing: 0.03em; margin: 0 0 0.6rem; }
+.legal p { font-size: 0.9rem; line-height: 1.6; color: var(--muted-foreground); margin: 0 0 0.6rem; }
+.legal p strong { color: var(--foreground); }
+
