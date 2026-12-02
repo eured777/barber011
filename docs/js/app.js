@@ -506,10 +506,11 @@
 
   function pageHead(title, subtitle, imageKey) {
     return `
-      <section class="photo-head">
+      <section class="photo-head brand-head">
         ${photo(imageKey)}
         <div class="content">
           <a class="back-chip" href="#/">‹ Voltar</a>
+          <img class="head-logo" src="img/logo-na-regua.png" alt="Na Régua" width="900" height="600" />
           <div>
             <h1>${esc(title)}</h1>
             <p>${esc(subtitle)}</p>
@@ -1219,12 +1220,12 @@
   function renderEntrar() {
     const creating = authMode.value === "cadastrar";
     app.innerHTML = `
-      <section class="photo-head" style="height:11rem">
+      <section class="photo-head brand-head">
         ${photo("fade")}
-        <div class="content" style="justify-content:flex-end">
+        <div class="content">
+          <img class="head-logo" src="img/logo-na-regua.png" alt="${esc(CFG.shopName)}" width="900" height="600" />
           <div>
-            <h1 style="font-size:2.4rem;white-space:nowrap">${esc(CFG.shopName)}</h1>
-            <p style="text-transform:uppercase;letter-spacing:0.25em;font-size:0.7rem;font-weight:800;color:var(--photo-accent);opacity:1">Agende na régua</p>
+            <p class="brand-tag">Agende na régua</p>
           </div>
         </div>
       </section>

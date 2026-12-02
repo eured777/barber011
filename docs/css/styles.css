@@ -890,3 +890,34 @@ a.contact-row:active { transform: scale(0.98); }
   line-height: 1;
 }
 
+/* ---------- cabeçalho das telas com a logo (mesmo banner do início) ---------- */
+.photo-head.brand-head {
+  height: auto;
+  min-height: 0;
+  background: #060606;
+}
+.photo-head.brand-head::before { display: none; }
+.photo-head.brand-head .content {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1rem 1rem;
+  text-align: center;
+}
+.photo-head.brand-head .back-chip { position: absolute; left: 0.75rem; top: 0.75rem; }
+.photo-head.brand-head .head-logo { display: block; width: min(10rem, 60%); height: auto; }
+.photo-head.brand-head h1 { font-size: 2rem; white-space: normal; }
+.photo-head.brand-head .brand-tag {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--photo-accent);
+  opacity: 1;
+}
+
