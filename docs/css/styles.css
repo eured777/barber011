@@ -853,3 +853,40 @@ a.contact-row:active { transform: scale(0.98); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- início: logo em destaque ---------- */
+.hero.hero-brand {
+  height: auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem 1rem;
+  background: #060606;
+}
+.hero.hero-brand::before { display: none; }
+.hero-logo-wrap { margin: 0; position: relative; z-index: 1; }
+.hero-logo { display: block; width: min(15rem, 72vw); height: auto; }
+.hero-meta-center {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.8rem;
+  color: var(--on-photo);
+  opacity: 0.85;
+}
+.hero-meta-center span { display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* títulos dos cards de serviço em caixa alta, como na referência */
+.photo-card strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+

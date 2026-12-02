@@ -450,16 +450,13 @@
     const smallIcon = (name) =>
       icon(name).replace("<svg", '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"');
     app.innerHTML = `
-      <section class="hero">
+      <section class="hero hero-brand">
         ${photo("hero")}
-        <div class="hero-text">
-          <p class="hero-kicker">Barbearia</p>
-          <h1 class="hero-title">${esc(CFG.shopName)}</h1>
-          <div class="hero-meta">
-            <span>${smallIcon("clock")} ${esc(hoursLabel())}</span>
-            <span>${smallIcon("pin")} Atendimento com hora marcada</span>
-          </div>
-        </div>
+        <h1 class="hero-logo-wrap"><img class="hero-logo" src="img/logo-na-regua.png" alt="${esc(CFG.shopName)} — Barbearia" width="900" height="600" /></h1>
+        <p class="hero-meta-center">
+          <span>${smallIcon("clock")} ${esc(hoursLabel())}</span>
+          <span>${smallIcon("pin")} Atendimento com hora marcada</span>
+        </p>
       </section>
 
       <div class="home-heading">
